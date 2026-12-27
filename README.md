@@ -30,6 +30,25 @@ silently delegated to Failsafe.
 
 To run the complete stack, use `docker compose up --build`.
 
+## Render deployment
+
+Render does not run this local multi-container Compose stack as one deployment.
+Create a Render Docker Web Service from this repository and use the repository
+`Dockerfile`. Create Render PostgreSQL and Key Value resources, and use an
+external RabbitMQ provider such as CloudAMQP; do not deploy the local database
+containers to production. Render injects the variables from the dashboard at
+runtime. The reference file [docker-compose.render.yml](docker-compose.render.yml)
+shows the same application-only container configuration, and
+[render.env.example](render.env.example) lists the variables without secrets.
+
+Recommended Render settings:
+
+- Runtime: Docker; Dockerfile: `Dockerfile`
+- Health check: `/actuator/health`
+- Port: `10000` (the app uses Render's `PORT` variable)
+- Set all required variables in the Render dashboard or an Environment Group
+- Keep `TOMATO_EVAL_ENABLED=false` unless the service is an isolated evaluator deployment
+
 ## Environment variables
 
 | Variable | Default | Purpose |
