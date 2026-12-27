@@ -1,7 +1,6 @@
 package com.tomato_dev;
 
 import org.junit.jupiter.api.Test;
-import org.springframework.amqp.rabbit.listener.RabbitListenerEndpointRegistry;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.ApplicationContext;
@@ -20,9 +19,10 @@ class TomatoDevApplicationTests {
 
 	@Test
 	void contextLoadsWithoutRabbitWhenDispatchMessagingIsDisabled() {
-		RabbitListenerEndpointRegistry listenerRegistry = applicationContext
-				.getBean(RabbitListenerEndpointRegistry.class);
-		assertThat(listenerRegistry.getListenerContainers()).isEmpty();
+		assertThat(applicationContext.getBeansOfType(org.springframework.amqp.rabbit.listener.RabbitListenerEndpointRegistry.class))
+				.isEmpty();
+		assertThat(applicationContext.getBeansOfType(org.springframework.amqp.rabbit.connection.ConnectionFactory.class))
+				.isEmpty();
 		assertThat(applicationContext.containsBean("rabbitAdmin")).isFalse();
 		assertThat(applicationContext.containsBean("dispatchRabbitTemplate")).isFalse();
 		assertThat(applicationContext.containsBean("outboxPublisher")).isFalse();

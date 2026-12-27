@@ -1,7 +1,6 @@
 package com.tomato_dev.entities.dispatch.messaging;
 
 import org.junit.jupiter.api.Test;
-import org.springframework.amqp.rabbit.connection.ConnectionFactory;
 import org.springframework.amqp.rabbit.core.RabbitAdmin;
 import org.springframework.beans.factory.config.BeanPostProcessor;
 import org.springframework.boot.test.context.runner.ApplicationContextRunner;
@@ -9,7 +8,6 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.mockito.Mockito.mock;
 
 class DispatchMessagingConfigurationTest {
 
@@ -46,11 +44,6 @@ class DispatchMessagingConfigurationTest {
 
     @Configuration(proxyBeanMethods = false)
     static class TestConnectionFactoryConfiguration {
-
-        @Bean
-        ConnectionFactory connectionFactory() {
-            return mock(ConnectionFactory.class);
-        }
 
         @Bean
         static BeanPostProcessor preventBrokerAccessInConfigurationTest() {
