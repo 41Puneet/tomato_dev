@@ -8,7 +8,7 @@ import org.springframework.context.ApplicationContext;
 import static org.assertj.core.api.Assertions.assertThat;
 
 @SpringBootTest(properties = {
-		"app.dispatch.messaging.enabled=false",
+		"DISPATCH_MESSAGING_ENABLED=false",
 		"spring.rabbitmq.host=127.0.0.1",
 		"spring.rabbitmq.port=1"
 })
